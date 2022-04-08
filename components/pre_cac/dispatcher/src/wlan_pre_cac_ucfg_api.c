@@ -21,6 +21,11 @@
 #include "../../core/src/wlan_pre_cac_main.h"
 #include "wlan_pre_cac_ucfg_api.h"
 
+void ucfg_pre_cac_set_osif_cb(struct pre_cac_ops *osif_pre_cac_ops)
+{
+	pre_cac_set_osif_cb(osif_pre_cac_ops);
+}
+
 QDF_STATUS ucfg_pre_cac_init(void)
 {
 	return pre_cac_init();
