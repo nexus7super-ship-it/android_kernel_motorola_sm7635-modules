@@ -5,7 +5,8 @@ endif
 # add -Wall to try to catch everything we can.
 EXTRA_CFLAGS += -Wall -Wno-declaration-after-statement
 EXTRA_CFLAGS += -I$(KERNEL_SRC)/../sm7635-modules/motorola/include
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/kernel_platform/common
+# LineageOS: the kernel source is $(srctree), not kernel_platform/common
+EXTRA_CFLAGS += -I$(srctree)
 ifneq ($strip($(LINUX_KERNEL_VERSION)),)
 EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/$(LINUX_KERNEL_VERSION)
 endif
