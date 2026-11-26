@@ -1,8 +1,8 @@
 # add -Wall to try to catch everything we can.
 EXTRA_CFLAGS += -Wall
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/include \
-		-I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/input/touchscreen/focaltech_0flash_v2_mmi \
-		-I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/input/touchscreen/focaltech_0flash_v2_mmi/include
+EXTRA_CFLAGS += -I$(KERNEL_SRC)/../sm7635-modules/motorola/include \
+		-I$(KERNEL_SRC)/../sm7635-modules/motorola/drivers/input/touchscreen/focaltech_0flash_v2_mmi \
+		-I$(KERNEL_SRC)/../sm7635-modules/motorola/drivers/input/touchscreen/focaltech_0flash_v2_mmi/include
 
 obj-m := focaltech_0flash_v2_mmi.o
 focaltech_0flash_v2_mmi-objs += focaltech_core.o
@@ -77,7 +77,7 @@ ifneq ($(filter m y, $(CONFIG_FTS_SPI_CS_DELAY)),)
 endif
 
 ifeq ($(shell [ $(VERSION) -le 5 ] && [ $(PATCHLEVEL) -le 4 ] && echo 1),1)
-	KBUILD_EXTRA_SYMBOLS += $(CURDIR)/../../kernel/msm-$(MODULE_KERNEL_VERSION)/Module.symvers
+	KBUILD_EXTRA_SYMBOLS += $(OUT_DIR)/Module.symvers
 endif
 KBUILD_EXTRA_SYMBOLS += $(M)/../../../mmi_info/$(GKI_OBJ_MODULE_DIR)/Module.symvers
-KBUILD_EXTRA_SYMBOLS += $(OUT_DIR)/../../vendor/qcom/opensource/display-drivers/msm/Module.symvers
+KBUILD_EXTRA_SYMBOLS += $(OUT_DIR)/../sm7635-modules/qcom/opensource/display-drivers/msm/Module.symvers
