@@ -10,6 +10,10 @@ LINUXINCLUDE   += -I$(NFC_ROOT)/../../../qcom/opensource/securemsm-kernel/smcinv
 LINUXINCLUDE   += -I$(NFC_ROOT)/../../../qcom/opensource/securemsm-kernel/linux/
 LINUXINCLUDE   += -I$(NFC_ROOT)/../../../qcom/opensource/securemsm-kernel/include/linux/
 
+# volcano is built as a pineapple target, which enables the secure
+# peripheral check in define_modules.bzl
+ccflags-y += -DNFC_SECURE_PERIPHERAL_ENABLED
+
 obj-$(CONFIG_NXP_NFC_I2C) += nxp-nci.o
 
 #source files
