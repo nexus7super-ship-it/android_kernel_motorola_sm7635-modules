@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+ifeq ($(BOARD_PLATFORM), volcano)
+include $(AUDIO_ROOT)/config/volcanoauto.conf
+INCS += -include $(AUDIO_ROOT)/config/volcanoautoconf.h
+endif
+
+INCS += -I$(AUDIO_ROOT)/include \
+	-I$(AUDIO_ROOT)/include/uapi/audio
+
+EXTRA_CFLAGS += $(INCS) -Werror
+
+# Source list from audio_modules.bzl
+aw882xx_dlkm-y := \
+	aw882xx.o \
+	aw882xx_bin_parse.o \
+	aw882xx_calib.o \
+	aw882xx_device.o \
+	aw882xx_dsp.o \
+	aw882xx_init.o \
+	aw882xx_monitor.o \
+	aw882xx_spin.o
+
+obj-$(CONFIG_SND_SOC_AW882XX) += aw882xx_dlkm.o
