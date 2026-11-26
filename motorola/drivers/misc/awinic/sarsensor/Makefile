@@ -2,6 +2,9 @@ ifeq ($(strip $(MODULE_KERNEL_VERSION)), 5.15)
 MAKE_OPTION = 1
 else ifeq ($(strip $(MODULE_KERNEL_VERSION)), 5.10)
 MAKE_OPTION = 1
+else ifneq ($(strip $(M)),)
+# Built as external module with M= (e.g. LineageOS inline build)
+MAKE_OPTION = 1
 else
 MAKE_OPTION = 0
 endif
