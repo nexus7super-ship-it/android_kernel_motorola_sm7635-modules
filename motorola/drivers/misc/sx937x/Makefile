@@ -1,3 +1,7 @@
+# marvel: derived from the stock module
+KBUILD_OPTIONS += CONFIG_SX937X_POWER_SUPPLY_ONLINE=y
+KBUILD_OPTIONS += CONFIG_SX937X_USB_CAL=y
+
 all: modules
 
 modules:
