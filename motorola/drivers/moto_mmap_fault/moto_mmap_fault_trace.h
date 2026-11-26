@@ -34,7 +34,7 @@ TRACE_EVENT(moto_disable_fault_around,
 #endif /* _TRACE_MOTO_MMAP_FAULT_H */
 
 #undef TRACE_INCLUDE_PATH
-#define TRACE_INCLUDE_PATH ../../motorola/kernel/modules/drivers/moto_mmap_fault
+#define TRACE_INCLUDE_PATH ../../../sm7635-modules/motorola/drivers/moto_mmap_fault
 #undef TRACE_INCLUDE_FILE
 #define TRACE_INCLUDE_FILE moto_mmap_fault_trace
 
