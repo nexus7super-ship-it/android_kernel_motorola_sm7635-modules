@@ -895,7 +895,7 @@ static int gf_probe(struct platform_device *pdev)
 	gf_dev->irq = gf_irq_num(gf_dev);
 
 	status = request_threaded_irq(gf_dev->irq, NULL, gf_irq,
-			IRQF_TRIGGER_RISING | IRQF_ONESHOT,
+			IRQF_TRIGGER_RISING | IRQF_ONESHOT | IRQF_NO_AUTOEN,
 			"gf", gf_dev);
 
 	if (status) {
@@ -903,8 +903,6 @@ static int gf_probe(struct platform_device *pdev)
 		goto err_irq;
 	}
 
-	//gf_dev->irq_enabled = 1;
-	gf_disable_irq(gf_dev);
 	device_init_wakeup(dev, true);
 #ifdef MMI_RELAY_MODULE
 	fpsData = FPS_init(dev);
