@@ -1,3 +1,6 @@
+# marvel: the usb power supply only has ONLINE, not PRESENT
+KBUILD_OPTIONS += CONFIG_AW96XX_POWER_SUPPLY_ONLINE=y
+
 ifeq ($(strip $(MODULE_KERNEL_VERSION)), 5.15)
 MAKE_OPTION = 1
 else ifeq ($(strip $(MODULE_KERNEL_VERSION)), 5.10)
